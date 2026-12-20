@@ -167,6 +167,13 @@ select.inp{color-scheme:dark}
   padding:11px 18px;border-radius:14px;font-size:14px;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .note{font-size:13px;line-height:1.8;color:var(--mut);padding:12px 14px;border-radius:14px;background:rgba(227,195,106,.07);border:1px dashed rgba(227,195,106,.3)}
+.q,.t,.aya,.basm,.pre,.verse-peek,#popT,.dh .ttl+.pre{direction:rtl;unicode-bidi:isolate}
+html[dir=ltr] .q,html[dir=ltr] .dh .t,html[dir=ltr] .pre,html[dir=ltr] .verse-peek,html[dir=ltr] .voice-row .t{text-align:right}
+html[dir=ltr] .verse-peek .src,html[dir=ltr] .dh .ttl{direction:ltr;text-align:left}
+.entr{font-family:'Tajawal',sans-serif;font-size:14.5px;line-height:1.75;color:#cfc8b2;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.1);direction:ltr;text-align:left}
+.entr i{color:var(--gold);font-style:normal;display:block;margin-bottom:3px}
+.langb{position:absolute;top:12px;left:14px;font-size:12px;padding:5px 10px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);color:var(--gold)}
+html[dir=ltr] .langb{left:auto;right:14px}
 .foot-credit{text-align:center;padding:16px 0 6px;font-size:12px;color:var(--mut)}
 .foot-credit b{letter-spacing:2px}
 .load{display:inline-block;width:16px;height:16px;border:2px solid rgba(227,195,106,.3);border-top-color:var(--gold);border-radius:50%;animation:rot .8s linear infinite;vertical-align:middle}
@@ -194,8 +201,9 @@ select.inp{color-scheme:dark}
 
 <!-- HOME -->
 <section class="view on" id="v-home">
-  <div class="glass card">
-    <div class="row between">
+  <div class="glass card" style="position:relative">
+    <button class="langb" onclick="setLang(S.lang==='en'?'ar':'en')">English</button>
+    <div class="row between" style="margin-top:14px">
       <div>
         <div class="greet gold" id="greet">مساء الخير</div>
         <div class="mut" id="dates" style="margin-top:4px"></div>
@@ -276,6 +284,7 @@ select.inp{color-scheme:dark}
 <section class="view" id="v-set">
   <div class="glass card">
     <div class="h2" style="margin-bottom:6px">👤 عام</div>
+    <div class="set-row"><label>اللغة · Language</label><select class="inp" id="sLang" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="en">English</option></select></div>
     <div class="set-row"><label>الاسم في التحية</label><input class="inp" id="sName" style="width:150px" oninput="S.name=this.value.trim();save();renderHome()"></div>
     <div class="set-row"><label>تنبيهات الجوال</label><button class="btn small" id="notifBtn" onclick="askNotif()">تفعيل</button></div>
     <div class="set-row"><label>تثبيت التطبيق</label><button class="btn small" onclick="installApp()">📲 ثبّت</button></div>
@@ -303,7 +312,7 @@ select.inp{color-scheme:dark}
         <option value="silent">يظهر مكتوباً فقط</option>
       </select></div>
     <div class="set-row"><label>مستوى الصوت</label><input type="range" min="0.1" max="1" step="0.1" id="sVol" oninput="S.vol=+this.value;save()"></div>
-    <div class="note" style="margin-top:8px">كل ساعة يُذكر ذكرٌ مختلف بالتناوب، بلا منبّه ولا نغمات.<br>🎙️ تقدر تسجّل الذكر بصوتك أو تختار ملف صوتي (مثلاً بصوت شيخك المفضل) لكل ذكر، ويُستخدم بدل النطق الآلي.</div>
+    <div class="note" style="margin-top:8px" data-en="Each hour a different dhikr, in rotation — no alarms or tones.<br>🎙️ You can record each dhikr in your own voice or choose an audio file (e.g. your favourite reciter); it replaces the automatic voice.">كل ساعة يُذكر ذكرٌ مختلف بالتناوب، بلا منبّه ولا نغمات.<br>🎙️ تقدر تسجّل الذكر بصوتك أو تختار ملف صوتي (مثلاً بصوت شيخك المفضل) لكل ذكر، ويُستخدم بدل النطق الآلي.</div>
     <div id="voiceList" style="margin-top:6px"></div>
   </div>
 
@@ -325,7 +334,7 @@ select.inp{color-scheme:dark}
 
   <div class="glass card">
     <div class="h2" style="margin-bottom:8px">🛡️ سلامة النص القرآني</div>
-    <div class="note">• لا توجد أي آية مكتوبة يدوياً داخل التطبيق.<br>
+    <div class="note" data-en="• No verse is typed by hand inside the app.<br>• All verse text (including the verses in the adhkar) is downloaded from the digital <b>Madinah Mushaf</b> — the <b>Tanzil</b> project via alquran.cloud.<br>• Each verse is then automatically matched against the <b>King Fahd Complex</b> text via quran.com, and ✓ “Verified with 2 sources” appears when they match.<br>• Each surah's verse count is also checked (6,236 verses).<br>• Audio recitation is optional (turn it on in settings).<br>• English translations are of the meaning (Sahih International); the Arabic is the Quran.">• لا توجد أي آية مكتوبة يدوياً داخل التطبيق.<br>
       • نص الآيات (بما فيها آيات الأذكار) يُحمَّل من نسخة <b>مصحف المدينة</b> الرقمية — مشروع <b>تنزيل</b> (Tanzil) عبر alquran.cloud.<br>
       • ثم تُطابَق كل آية تلقائياً مع نص <b>مجمع الملك فهد لطباعة المصحف</b> عبر quran.com، ويظهر ✓ «مطابق لمصدرين» عند التطابق.<br>
       • يُتحقق أيضاً من عدد آيات كل سورة (٦٢٣٦ آية).<br>
@@ -336,7 +345,7 @@ select.inp{color-scheme:dark}
     <div class="h2" style="margin-bottom:6px">🔒 عدّادك محفوظ</div>
     <div class="set-row"><label>رقم المستخدم</label><b class="gold" id="uidT" style="direction:ltr"></b></div>
     <div class="set-row"><label>موضعك الحالي</label><span id="posT" class="mut"></span></div>
-    <div class="note" style="margin:8px 0">تقدّمك محفوظ على جهازك في مكانين ويتقدّم فقط، فلا يرجع للبداية. ولو غيّرت جوالك أو مسحت بيانات المتصفح، انسخ <b>رمز الحفظ</b> وأدخله في التطبيق الجديد ويرجع عدّادك كما هو.</div>
+    <div class="note" style="margin:8px 0" data-en="Your progress is saved on your device in two places and only moves forward, so it never goes back to the start. If you change phones or clear browser data, copy your <b>save code</b> and enter it in the new app — your counter comes back exactly as it was.">تقدّمك محفوظ على جهازك في مكانين ويتقدّم فقط، فلا يرجع للبداية. ولو غيّرت جوالك أو مسحت بيانات المتصفح، انسخ <b>رمز الحفظ</b> وأدخله في التطبيق الجديد ويرجع عدّادك كما هو.</div>
     <div class="row" style="flex-wrap:wrap;gap:8px">
       <button class="btn small" onclick="copyCode()">📋 نسخ رمز الحفظ</button>
       <button class="btn small" onclick="waCode()">💬 أرسله لنفسي واتساب</button>
@@ -360,7 +369,7 @@ select.inp{color-scheme:dark}
 <div id="pop"><div class="glass box">
   <div class="halo">🕊️</div>
   <div class="mut" id="popL"></div>
-  <div class="t gold" id="popT"></div>
+  <div class="t gold" id="popT"></div><div id="popE"></div>
   <div class="mut" id="popF" style="margin-bottom:16px"></div>
   <button class="btn gold-b wide" onclick="ackPop()">ذكرتُ الله ✓</button>
 </div></div>
@@ -374,22 +383,23 @@ select.inp{color-scheme:dark}
    ========================================================= */
 
 // ---------- بيانات السور (الأسماء وعدد الآيات فقط — للتحقق والفهرسة) ----------
-const SURAH = "الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس".split(" ").map(s=>s.replace("_"," "));
+let SURAH = "الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس".split(" ").map(s=>s.replace("_"," "));
+const SURAH_EN = "Al-Fatihah|Al-Baqarah|Al-Imran|An-Nisa|Al-Ma'idah|Al-An'am|Al-A'raf|Al-Anfal|At-Tawbah|Yunus|Hud|Yusuf|Ar-Ra'd|Ibrahim|Al-Hijr|An-Nahl|Al-Isra|Al-Kahf|Maryam|Ta-Ha|Al-Anbiya|Al-Hajj|Al-Mu'minun|An-Nur|Al-Furqan|Ash-Shu'ara|An-Naml|Al-Qasas|Al-Ankabut|Ar-Rum|Luqman|As-Sajdah|Al-Ahzab|Saba|Fatir|Ya-Sin|As-Saffat|Sad|Az-Zumar|Ghafir|Fussilat|Ash-Shura|Az-Zukhruf|Ad-Dukhan|Al-Jathiyah|Al-Ahqaf|Muhammad|Al-Fath|Al-Hujurat|Qaf|Adh-Dhariyat|At-Tur|An-Najm|Al-Qamar|Ar-Rahman|Al-Waqi'ah|Al-Hadid|Al-Mujadilah|Al-Hashr|Al-Mumtahanah|As-Saff|Al-Jumu'ah|Al-Munafiqun|At-Taghabun|At-Talaq|At-Tahrim|Al-Mulk|Al-Qalam|Al-Haqqah|Al-Ma'arij|Nuh|Al-Jinn|Al-Muzzammil|Al-Muddaththir|Al-Qiyamah|Al-Insan|Al-Mursalat|An-Naba|An-Nazi'at|Abasa|At-Takwir|Al-Infitar|Al-Mutaffifin|Al-Inshiqaq|Al-Buruj|At-Tariq|Al-A'la|Al-Ghashiyah|Al-Fajr|Al-Balad|Ash-Shams|Al-Layl|Ad-Duha|Ash-Sharh|At-Tin|Al-Alaq|Al-Qadr|Al-Bayyinah|Az-Zalzalah|Al-Adiyat|Al-Qari'ah|At-Takathur|Al-Asr|Al-Humazah|Al-Fil|Quraysh|Al-Ma'un|Al-Kawthar|Al-Kafirun|An-Nasr|Al-Masad|Al-Ikhlas|Al-Falaq|An-Nas".split("|");
 const COUNT = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 const TOTAL = 6236;
 const CUM = [0]; COUNT.forEach((c,i)=>CUM.push(CUM[i]+c));
 const locate = g => { let s=0; while(CUM[s+1]<=g) s++; return {s:s+1, a:g-CUM[s]+1}; }; // g: 0..6235
 const gOf = (s,a) => CUM[s-1]+a-1;
-const AR = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AR = n => (window.S&&S.lang==='en') ? String(n) : String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 
 // ---------- أذكار كل ساعة (ليست آيات) ----------
 const HOURLY = [
-  {k:'tasbih',   l:'تسبيح',  t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', f:'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن'},
-  {k:'tahleel',  l:'تهليل',  t:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', f:''},
-  {k:'istighfar',l:'استغفار',t:'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ', f:''},
-  {k:'baqiyat',  l:'الباقيات الصالحات', t:'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ', f:''},
-  {k:'salat',    l:'الصلاة على النبي ﷺ', t:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ', f:''},
-  {k:'hawqala',  l:'حوقلة', t:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', f:'كنزٌ من كنوز الجنة'},
+  {k:'tasbih', tr:'Subḥān-Allāhi wa biḥamdihī, Subḥān-Allāhil-ʿAẓīm', en:'Glory be to Allah and praise Him; glory be to Allah, the Most Great.', fe:'Two phrases light on the tongue, heavy on the Scale, beloved to the Most Merciful.',   l:'تسبيح',  t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', f:'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن'},
+  {k:'tahleel', tr:'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', en:'None has the right to be worshipped except Allah, alone, without partner. His is the dominion and His is the praise, and He is over all things capable.', fe:'',  l:'تهليل',  t:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', f:''},
+  {k:'istighfar', tr:'Astaghfirullāhal-ʿAẓīma wa atūbu ilayh', en:'I seek forgiveness from Allah, the Most Great, and I turn to Him in repentance.', fe:'',l:'استغفار',t:'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ', f:''},
+  {k:'baqiyat', tr:'Subḥān-Allāh, wal-ḥamdu lillāh, wa lā ilāha illallāh, wallāhu akbar', en:'Glory be to Allah, all praise is for Allah, none has the right to be worshipped except Allah, and Allah is the Greatest.', fe:'',  l:'الباقيات الصالحات', t:'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ', f:''},
+  {k:'salat', tr:'Allāhumma ṣalli wa sallim ʿalā nabiyyinā Muḥammad', en:'O Allah, send blessings and peace upon our Prophet Muhammad.', fe:'',    l:'الصلاة على النبي ﷺ', t:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ', f:''},
+  {k:'hawqala', tr:'Lā ḥawla wa lā quwwata illā billāh', en:'There is no might nor power except with Allah.', fe:'A treasure from the treasures of Paradise.',  l:'حوقلة', t:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', f:'كنزٌ من كنوز الجنة'},
 ];
 
 // ---------- أذكار الصباح والمساء (من حصن المسلم) ----------
@@ -446,14 +456,17 @@ const ADHKAR = [
     m:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ'},
 ];
 
+// معاني الأذكار بالإنجليزية (ترجمة معنى — النص العربي هو الأصل)
+const ADHKAR_EN = {"kursi": {"pre": "I seek refuge in Allah from Satan, the accursed."}, "baqara": {"pre": "I seek refuge in Allah from Satan, the accursed."}, "mulk": {"m": "We have entered the morning, and all dominion belongs to Allah. All praise is for Allah. None has the right to be worshipped except Allah, alone, without partner; His is the dominion and His is the praise, and He is over all things capable. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.", "e": "We have entered the evening, and all dominion belongs to Allah. All praise is for Allah. None has the right to be worshipped except Allah, alone, without partner; His is the dominion and His is the praise, and He is over all things capable. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave."}, "bika": {"m": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.", "e": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return."}, "sayyid": {"m": "O Allah, You are my Lord; none has the right to be worshipped except You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins except You."}, "ushhiduk": {"m": "O Allah, I have entered the morning calling You, the bearers of Your Throne, Your angels and all Your creation to witness that You are Allah; none has the right to be worshipped except You, alone, without partner, and that Muhammad is Your servant and Messenger.", "e": "O Allah, I have entered the evening calling You, the bearers of Your Throne, Your angels and all Your creation to witness that You are Allah; none has the right to be worshipped except You, alone, without partner, and that Muhammad is Your servant and Messenger."}, "nima": {"m": "O Allah, whatever blessing I or any of Your creation have this morning is from You alone, without partner; so all praise and thanks are Yours.", "e": "O Allah, whatever blessing I or any of Your creation have this evening is from You alone, without partner; so all praise and thanks are Yours."}, "afini": {"m": "O Allah, grant me well-being in my body. O Allah, grant me well-being in my hearing. O Allah, grant me well-being in my sight. None has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief and poverty, and I seek refuge in You from the punishment of the grave. None has the right to be worshipped except You."}, "hasbi": {"m": "Allah is sufficient for me; none has the right to be worshipped except Him. Upon Him I rely, and He is the Lord of the Mighty Throne."}, "afw": {"m": "O Allah, I ask You for pardon and well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family and my wealth. O Allah, conceal my faults and calm my fears. O Allah, protect me from in front of me and behind me, from my right and my left, and from above me; and I seek refuge in Your greatness from being taken unaware from beneath me."}, "alim": {"m": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things: I bear witness that none has the right to be worshipped except You. I seek refuge in You from the evil of my own soul, from the evil of Satan and his call to associate partners with You, and from wronging myself or bringing harm upon a Muslim."}, "bismi": {"m": "In the name of Allah, with whose name nothing on earth or in the heaven can cause harm, and He is the All-Hearing, the All-Knowing."}, "radit": {"m": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet."}, "hayy": {"m": "O Ever-Living, O Sustainer of all, by Your mercy I seek help: set right all my affairs, and do not leave me to myself even for the blink of an eye."}, "fitra": {"m": "We have entered the morning upon the natural way of Islam, the word of sincere devotion, the religion of our Prophet Muhammad ﷺ, and the way of our father Ibrahim, who was upright and a Muslim, and was not of those who associate partners with Allah.", "e": "We have entered the evening upon the natural way of Islam, the word of sincere devotion, the religion of our Prophet Muhammad ﷺ, and the way of our father Ibrahim, who was upright and a Muslim, and was not of those who associate partners with Allah."}, "kalimat": {"m": "I seek refuge in the perfect words of Allah from the evil of what He has created."}, "adad": {"m": "Glory be to Allah and praise Him — as many times as the number of His creation, as much as pleases Him, as much as the weight of His Throne, and as much as the ink of His words."}, "ilm": {"m": "O Allah, I ask You for beneficial knowledge, good provision, and deeds that are accepted."}, "tahleel10": {"m": "None has the right to be worshipped except Allah, alone, without partner. His is the dominion and His is the praise, and He is over all things capable."}, "subhan100": {"m": "Glory be to Allah and praise Him."}, "istighfar100": {"m": "I seek Allah's forgiveness and turn to Him in repentance."}, "salat10": {"m": "O Allah, send blessings and peace upon our Prophet Muhammad."}};
+
 // ---------- التخزين ----------
 const today = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const DEF = {name:'أبو فارس', mTime:'05:45', eTime:'16:30', sleepFrom:'23:00', sleepTo:'05:00', hourly:true,
   types:{tasbih:true,tahleel:true,istighfar:true,baqiyat:true,salat:true,hawqala:true}, sound:'voice', vol:0.8,
-  recite:false, plan:'m3', target:null, perDay:10, pos:0, lastDone:null, doneDays:0, streak:0, khatmas:0, rot:0, wake:false,
+  lang:'ar', recite:false, plan:'m3', target:null, perDay:10, pos:0, lastDone:null, doneDays:0, streak:0, khatmas:0, rot:0, wake:false,
   uid:null, savedAt:0,
   day:{date:'', hourly:0, m:{}, e:{}, fired:{}, rem:{}, startPos:null, portion:0}};
-let S;
+var S;
 try{ S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('nakhtim_v1')||'{}')); }catch(e){ S = {...DEF}; }
 S.types = Object.assign({}, DEF.types, S.types||{});
 // الحفظ في مكانين (localStorage + IndexedDB) حتى لا يضيع تقدّم المستخدم أبداً
@@ -534,6 +547,10 @@ const Q = {
       if(+key[0]!==s || +key[1]!==i+1 || sim(skel(mine[i]),skel(other))<0.85){ res.ok=false; res.bad.push(i+1); } });
     await idb.set('v'+s,res); return res; }
 };
+// ترجمة المعاني الإنجليزية (Sahih International) — تُحمَّل فقط في وضع الإنجليزية
+Q.en = async function(s){ let a=await idb.get('en'+s); if(a) return a;
+  const r=await fetch('https://api.alquran.cloud/v1/surah/'+s+'/en.sahih'); const j=await r.json(); a=j.data.ayahs.map(x=>x.text);
+  if(a.length!==COUNT[s-1]) throw new Error('count'); await idb.set('en'+s,a); return a; };
 function setQStatus(h){ const el=document.getElementById('qStatus'); if(el) el.innerHTML=h; }
 const ayaHTML = (t,n) => `${esc(t)} <span class="ayn">﴿${AR(n)}﴾</span>`;
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -559,18 +576,19 @@ async function fireHourly(manual){
   const list=HOURLY.filter(x=>S.types[x.k]); if(!list.length){ toast('اختر نوع ذكر واحد على الأقل من الإعدادات'); return; }
   const d=list[S.rot%list.length]; S.rot++; save();
   showPop(d);
-  if(!manual || document.hidden) notify('🕊️ '+d.l, d.t.replace(/[\u064B-\u0652]/g,''), 'hourly');
+  if(!manual || document.hidden) notify('🕊️ '+d.l, d.t.replace(/[\u064B-\u0652]/g,'')+(EN()?'\n'+d.tr:''), 'hourly', true);
   if(S.sound!=='voice') return;
   const custom=await idb.get('aud_'+d.k).catch(()=>null);
   if(custom){ await playBlob(custom); return; }
   await speak(d.t);
 }
 let popDhikr=null;
-function showPop(d){ popDhikr=d; document.getElementById('popL').textContent=d.l; document.getElementById('popT').textContent=d.t; document.getElementById('popF').textContent=d.f||''; document.getElementById('pop').classList.add('on'); }
+function showPop(d){ popDhikr=d; document.getElementById('popL').textContent=d.l; document.getElementById('popT').textContent=d.t; document.getElementById('popF').textContent=d.f||''; document.getElementById('popE').innerHTML=EN()?`<div class="entr" style="text-align:center;border:none;margin:0 0 10px"><i>${d.tr}</i>${d.en}</div>`:''; document.getElementById('pop').classList.add('on'); }
 function ackPop(){ document.getElementById('pop').classList.remove('on'); S.day.hourly++; save(); renderHome(); }
 
 // ---------- التنبيهات ----------
-async function notify(title, body, tag){
+async function notify(title, body, tag, keepBody){
+  if(EN()){ title=L(title); if(!keepBody) body=L(body); }
   if(!('Notification' in window) || Notification.permission!=='granted') return;
   const opt={body, tag, icon:'icon-192.png', badge:'icon-192.png', dir:'rtl', lang:'ar', silent:true, renotify:true};
   try{ const r=await navigator.serviceWorker?.getRegistration(); if(r){ r.showNotification(title,opt); return; } }catch(e){}
@@ -594,15 +612,15 @@ function tick(){
 
 // تنبيه ورد اليوم مكتوباً (أول آية من ورد اليوم بنص المصحف)
 async function wirdNotify(){ try{ if(S.pos>=TOTAL) return; const L=locate(S.pos); const a=await Q.ayat(L.s,L.a,L.a);
-  notify('📖 ورد اليوم '+AR(dayPlan().portion)+' آية — سورة '+SURAH[L.s-1], '﴿'+a[0]+'﴾ ('+AR(L.a)+')', 'wird'); }catch(e){} }
+  notify('📖 ورد اليوم '+AR(dayPlan().portion)+' آية — سورة '+SURAH[L.s-1], '﴿'+a[0]+'﴾ ('+AR(L.a)+')', 'wird', true); }catch(e){} }
 
 // ---------- الواجهة ----------
 const $ = id => document.getElementById(id);
-function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2600); }
+function toast(t){ const el=$('toast'); el.textContent=EN()?L(t):t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2600); }
 function go(v){ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v)); document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); scrollTo({top:0});
   if(v==='home') renderHome(); if(v==='wird') renderWird(); if(v==='set') renderSet(); }
 function renderClock(){ const d=new Date(); $('clock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  const nh=nextHourly(); $('nextH').textContent = !S.hourly ? 'متوقف' : nh ? 'الذكر القادم الساعة '+nh.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'}) : ''; }
+  const nh=nextHourly(); $('nextH').textContent = !S.hourly ? 'متوقف' : nh ? 'الذكر القادم الساعة '+nh.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'}) : ''; }
 function sessItems(s){ return ADHKAR.filter(a=>!a.only||a.only===s); }
 function sessDone(s){ const it=sessItems(s); return it.every(a=>(S.day[s][a.id]||0)>=a.n); }
 function sessPct(s){ const it=sessItems(s); let d=0,t=0; it.forEach(a=>{ t+=a.n; d+=Math.min(S.day[s][a.id]||0,a.n); }); return t?d/t:0; }
@@ -610,18 +628,18 @@ function sessPct(s){ const it=sessItems(s); let d=0,t=0; it.forEach(a=>{ t+=a.n;
 function renderHome(){
   const h=new Date().getHours();
   $('greet').textContent=(h>=4&&h<12?'صباح الخير':'مساء الخير')+(S.name?' '+S.name:'');
-  let hij=''; try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){}
-  $('dates').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'})+(hij?' · '+hij:'');
+  let hij=''; try{ hij=new Intl.DateTimeFormat(EN()?'en-u-ca-islamic-umalqura':'ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){}
+  $('dates').textContent=new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})+(hij?' · '+hij:'');
   const p=S.pos/TOTAL; $('pct').textContent=(p*100).toFixed(p<.1?1:0)+'%'; $('ringc').style.strokeDashoffset=314.16*(1-p);
   const L=locate(Math.min(S.pos,TOTAL-1));
   const dp=dayPlan();
   $('kpos').innerHTML=S.pos>=TOTAL?'🎉 تمت الختمة':'وصلنا: سورة '+SURAH[L.s-1]+' — آية '+AR(L.a)+'<br>العدّاد: آية '+AR(S.pos)+' من '+AR(TOTAL);
-  $('keta').textContent='ورد اليوم '+AR(dp.portion)+' آية · الختم '+etaDate().toLocaleDateString('ar',{day:'numeric',month:'long',year:'numeric'});
+  $('keta').textContent='ورد اليوم '+AR(dp.portion)+' آية · الختم '+etaDate().toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'});
   const left=Math.max(0,dp.end-S.pos);
   $('wstate').innerHTML = left===0 ? '<span class="pill ok">✓ قرأت ورد اليوم</span>' : '<span class="pill warn">باقي اليوم '+AR(left)+' آية</span>';
   $('sDays').textContent=AR(S.doneDays); $('sStreak').textContent=AR(S.streak); $('sHour').textContent=AR(S.day.hourly);
   ['m','e'].forEach(s=>{ $(s+'State').innerHTML = sessDone(s)?'<span style="color:#7fe0c9">✓ تمت اليوم</span>':'أُنجز '+AR(Math.round(sessPct(s)*100))+'٪ · '+(s==='m'?S.mTime:S.eTime); });
-  $('hourlyT').checked=S.hourly; $('wakeBtn').textContent= wakeLock?'🔆 الشاشة مضاءة ✓':'🔆 إبقاء الشاشة مضاءة';
+  $('hourlyT').checked=S.hourly; document.querySelector('.langb').textContent=EN()?'العربية':'English'; $('wakeBtn').textContent= wakeLock?'🔆 الشاشة مضاءة ✓':'🔆 إبقاء الشاشة مضاءة';
   // معاينة أول آية من الورد
   Q.ready().then(ok=>{ if(!ok||S.pos>=TOTAL){ $('peek').textContent= ok?'':'سيُحمَّل المصحف عند الاتصال بالإنترنت…'; return; }
     Q.ayat(L.s,L.a,L.a).then(a=>{ $('peek').innerHTML=ayaHTML(a[0],L.a)+'<div class="src" style="font-family:Tajawal">سورة '+SURAH[L.s-1]+' · اضغط «ورد اليوم» لقراءة الباقي</div>'; }).catch(()=>{}); });
@@ -644,6 +662,7 @@ function renderAdhkar(){ const s=curSess; const it=sessItems(s);
       ${a.ttl?`<div class="ttl">${a.ttl}</div>`:''}
       ${a.pre?`<div class="pre">${a.pre}</div>`:''}
       ${a.q?`<div class="q" id="q-${a.id}"><span class="load"></span></div>`:`<div class="t">${txt}</div>`}
+      ${EN()?`<div class="entr" id="en-${a.id}">${(ADHKAR_EN[a.id]&&ADHKAR_EN[a.id].pre)?'<i>'+ADHKAR_EN[a.id].pre+'</i>':''}${ADHKAR_EN[a.id]&&(s==='e'&&ADHKAR_EN[a.id].e||ADHKAR_EN[a.id].m)||''}</div>`:''}
       <div class="foot"><span class="src" id="src-${a.id}">${a.q?'':''}</span><span class="cnt">${AR(Math.min(c,a.n))} / ${AR(a.n)}</span></div></div>`; }).join('');
   updAProg();
   it.filter(a=>a.q).forEach(fillQ);
@@ -655,6 +674,9 @@ async function fillQ(a){ const el=$('q-'+a.id); if(!el) return;
       const w=arr[0].split(' '); const i=w.findIndex(x=>skel(x).startsWith(a.from)); html+=esc(i>=0?w.slice(i).join(' '):arr[0]); }
     else html+=arr.map((t,i)=>ayaHTML(t,a1+i)).join(' ');
     el.innerHTML=html;
+    if(EN() && !a.from){ Q.en(s).then(tr=>{ const box=$('en-'+a.id); if(!box) return; let h=box.innerHTML;
+      if(a.basm) Q.en(1).then(b=>{ const bx=$('en-'+a.id); if(bx) bx.insertAdjacentHTML('afterbegin','<i>'+esc(b[0])+'</i>'); }).catch(()=>{});
+      box.innerHTML=h+tr.slice(a1-1,a2).map((t,i)=>esc(t)+' ('+(a1+i)+')').join(' '); }).catch(()=>{}); }
     $('src-'+a.id).textContent=`${a.from?'من ':''}سورة ${SURAH[s-1]} ${AR(a1)}${a2>a1?'–'+AR(a2):''}`;
     Q.verify(s).then(v=>{ const okAll=v.ok||!v.bad.some(b=>b>=a1&&b<=a2); const sp=$('src-'+a.id); if(sp&&okAll) sp.innerHTML+=' · <span style="color:#7fe0c9">✓ مطابق لمصدرين</span>'; }).catch(()=>{});
   }catch(e){ el.innerHTML='<span class="mut" style="font-family:Tajawal;font-size:14px">يُعرض نص الآيات بعد تحميل المصحف (يحتاج إنترنت مرة واحدة)</span>'; }
@@ -684,10 +706,12 @@ async function renderWird(){
       const arr=await Q.ayat(L.s,L.a,L2.a);
       if(L.a===1 || g===g1) html+=`<div class="surah-h"><b class="gold">سورة ${SURAH[L.s-1]}</b><div class="mut">${AR(COUNT[L.s-1])} آية</div></div>`;
       if(L.a===1 && L.s!==1 && L.s!==9){ const b=await Q.ayat(1,1,1); html+=`<div class="basm">${esc(b[0])}</div>`; }
-      arr.forEach((t,i)=>{ const gg=g+i; html+=`<div class="aya" id="ay-${gg}">${ayaHTML(t,L.a+i)}</div>
+      arr.forEach((t,i)=>{ const gg=g+i; html+=`<div class="aya" id="ay-${gg}">${ayaHTML(t,L.a+i)}</div>${EN()?`<div class="entr" id="ent-${gg}" data-s="${L.s}" data-a="${L.a+i}" style="margin:0 12px 6px"></div>`:''}
         <div class="row" style="justify-content:flex-start;padding:0 8px 6px"><button class="btn small" onclick="tafsir(${gg})">📘 التفسير</button><button class="btn small" onclick="readTo(${gg})">📍 قرأت لهنا</button><span class="vb" data-s="${L.s}" data-a="${L.a+i}"></span></div><div class="tafsir" id="tf-${gg}"></div>`; });
       g=lastInS+1; }
     body.innerHTML=html;
+    if(EN()){ const ss=[...new Set([...body.querySelectorAll('.entr')].map(x=>+x.dataset.s))];
+      ss.forEach(sn=>Q.en(sn).then(tr=>body.querySelectorAll(`.entr[data-s="${sn}"]`).forEach(x=>{ x.textContent=tr[+x.dataset.a-1]||''; })).catch(()=>body.querySelectorAll(`.entr[data-s="${sn}"]`).forEach(x=>{ x.textContent='Translation needs internet once'; }))); }
     // مطابقة مع مصدر ثانٍ
     const surs=[...new Set([...body.querySelectorAll('.vb')].map(x=>+x.dataset.s))];
     surs.forEach(s=>Q.verify(s).then(v=>{ body.querySelectorAll(`.vb[data-s="${s}"]`).forEach(x=>{ const bad=!v.ok&&v.bad.includes(+x.dataset.a)||v.bad.includes(0);
@@ -727,18 +751,19 @@ function renderSet(){
   $('sSound').value=(S.sound==='voice'?'voice':'silent'); $('sRecite').checked=!!S.recite; $('sVol').value=S.vol; $('sPer').value=S.perDay;
   $('planChips').innerHTML=Object.entries(PLANS).map(([k,v])=>`<button class="chip ${S.plan===k?'on':''}" onclick="setPlan('${k}')">${v[0]}${k==='m3'?' (الأساسي)':''}</button>`).join('')+`<button class="chip ${S.plan==='custom'?'on':''}" onclick="setPlan('custom')">عدد آيات أختاره</button>`;
   $('customRow').style.display=S.plan==='custom'?'':'none';
-  $('planNote').innerHTML='ورد اليوم: <b>'+AR(dayPlan().portion)+' آية</b> · الختم المتوقع: <b>'+etaDate().toLocaleDateString('ar',{day:'numeric',month:'long',year:'numeric'})+'</b>';
+  $('planNote').innerHTML='ورد اليوم: <b>'+AR(dayPlan().portion)+' آية</b> · الختم المتوقع: <b>'+etaDate().toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})+'</b>';
   $('uidT').textContent=S.uid; const Lp=locate(Math.min(S.pos,TOTAL-1)); $('posT').textContent=S.pos>=TOTAL?'تمت الختمة':SURAH[Lp.s-1]+' '+AR(Lp.a)+' · آية '+AR(S.pos)+' من '+AR(TOTAL);
   const perm=('Notification' in window)?Notification.permission:'x';
   $('notifBtn').textContent= perm==='granted'?'✓ مفعّلة':perm==='denied'?'مرفوضة — من إعدادات المتصفح':'تفعيل';
   $('typeChips').innerHTML=HOURLY.map(h=>`<button class="chip ${S.types[h.k]?'on':''}" onclick="S.types['${h.k}']=!S.types['${h.k}'];save();renderSet()">${h.l}</button>`).join('');
   $('voiceList').innerHTML=HOURLY.map(h=>`<div class="voice-row"><div class="row between"><b style="font-size:14px">${h.l}</b><span class="mut" id="vs-${h.k}"></span></div>
-    <div class="t">${h.t}</div>
+    <div class="t">${h.t}</div>${EN()?`<div class="entr" style="margin:-4px 0 8px"><i>${h.tr}</i>${h.en}</div>`:''}
     <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn small" onclick="testVoice('${h.k}')">▶ تجربة</button>
     <button class="btn small" id="rb-${h.k}" onclick="recVoice('${h.k}')">🎙 سجّل بصوتك</button>
     <label class="btn small">📁 ملف صوتي<input type="file" accept="audio/*" hidden onchange="fileVoice('${h.k}',this)"></label>
     <button class="btn small" onclick="delVoice('${h.k}')">🗑</button></div></div>`).join('');
   HOURLY.forEach(h=>idb.get('aud_'+h.k).then(b=>{ const el=$('vs-'+h.k); if(el) el.textContent=b?'🎵 صوت مخصص':'صوت آلي'; }).catch(()=>{}));
+  $('sLang').value=S.lang||'ar';
   const sel=$('sSurah'); if(!sel.options.length){ sel.innerHTML=SURAH.map((n,i)=>`<option value="${i+1}">${AR(i+1)}. ${n}</option>`).join(''); }
   const L=locate(Math.min(S.pos,TOTAL-1)); sel.value=L.s; fillAyahSel(L.a);
   Q.ready().then(ok=>setQStatus(ok?'✓ محمَّل ومتحقَّق':'<button class="btn small" onclick="Q.load().then(()=>toast(\'تم تحميل المصحف ✓\')).catch(()=>toast(\'تعذر الاتصال\'))">تحميل الآن</button>'));
@@ -748,12 +773,12 @@ function setStart(){ const s=+$('sSurah').value, a=+$('sAyah').value; const np=g
   if(np<S.pos && !confirm('سيرجع موضعك للخلف إلى سورة '+SURAH[s-1]+' آية '+AR(a)+'. متأكد؟')) { renderSet(); return; }
   S.pos=np; S.day.startPos=null; save(); toast('سنكمل من سورة '+SURAH[s-1]+' آية '+AR(a)); renderHome(); renderSet(); }
 // رمز الحفظ: نسخة مختصرة من التقدّم والإعدادات
-const CODE_KEYS=['uid','name','pos','plan','target','perDay','doneDays','streak','khatmas','lastDone','mTime','eTime','sleepFrom','sleepTo','hourly','types','sound','vol'];
+const CODE_KEYS=['lang','uid','name','pos','plan','target','perDay','doneDays','streak','khatmas','lastDone','mTime','eTime','sleepFrom','sleepTo','hourly','types','sound','vol'];
 function makeCode(){ const o={}; CODE_KEYS.forEach(k=>o[k]=S[k]); const b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); return 'NS1.'+b; }
 function readCode(c){ c=(c||'').trim().replace(/\s/g,''); const i=c.indexOf('NS1.'); if(i<0) throw 0; let b=c.slice(i+4).replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
   const o=JSON.parse(decodeURIComponent(escape(atob(b)))); if(typeof o.pos!=='number'||o.pos<0||o.pos>TOTAL) throw 0; return o; }
 async function copyCode(){ const c=makeCode(); try{ await navigator.clipboard.writeText(c); toast('تم نسخ رمز الحفظ ✓ احفظه في مكان آمن'); }catch(e){ prompt('انسخ رمز الحفظ:',c); } }
-function waCode(){ open('https://wa.me/?text='+encodeURIComponent('رمز حفظ تطبيق نختم سوا ('+S.uid+'):\n'+makeCode()),'_blank'); }
+function waCode(){ open('https://wa.me/?text='+encodeURIComponent((EN()?'Nakhtim Sawa save code (':'رمز حفظ تطبيق نختم سوا (')+S.uid+'):\n'+makeCode()),'_blank'); }
 function restoreCode(){ const c=prompt('الصق رمز الحفظ هنا:'); if(!c) return; let o; try{ o=readCode(c); }catch(e){ toast('الرمز غير صحيح'); return; }
   const L=locate(Math.min(o.pos,TOTAL-1)); if(!confirm('سيُستعاد التقدّم إلى: '+SURAH[L.s-1]+' '+AR(L.a)+' (آية '+AR(o.pos)+' من '+AR(TOTAL)+'). متابعة؟')) return;
   CODE_KEYS.forEach(k=>{ if(o[k]!==undefined) S[k]=o[k]; }); S.types=Object.assign({},DEF.types,S.types||{}); S.day.startPos=null; save(); renderSet(); renderHome(); toast('تم استرجاع عدّادك ✓'); }
@@ -767,7 +792,7 @@ async function recVoice(k){
   }catch(e){ toast('اسمح للتطبيق باستخدام المايكروفون'); } }
 async function fileVoice(k,inp){ const f=inp.files[0]; if(!f) return; if(f.size>8e6){ toast('الملف كبير — اختر ملفاً أصغر من ٨ ميجا'); return; } await idb.set('aud_'+k,f); toast('تم حفظ الصوت ✓'); renderSet(); }
 async function delVoice(k){ await idb.del('aud_'+k); toast('رجع للصوت الآلي'); renderSet(); }
-function resetAll(){ const a=prompt('سيُصفَّر العدّاد ويرجع لبداية المصحف. للتأكيد اكتب كلمة: تصفير'); if((a||'').trim()!=='تصفير'){ toast('لم يتم التصفير'); return; }
+function resetAll(){ const a=prompt('سيُصفَّر العدّاد ويرجع لبداية المصحف. للتأكيد اكتب كلمة: تصفير'); if(!['تصفير','reset'].includes((a||'').trim().toLowerCase())){ toast('لم يتم التصفير'); return; }
   Object.assign(S,{pos:0,lastDone:null,doneDays:0,streak:0,khatmas:0}); S.day.startPos=null; setPlan(S.plan,true); renderHome(); renderSet(); toast('تم التصفير'); }
 
 // إبقاء الشاشة مضاءة
@@ -781,6 +806,198 @@ addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=
 async function installApp(){ if(deferredInstall){ deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall=null; renderHome(); }
   else if(/iphone|ipad/i.test(navigator.userAgent)) toast('من Safari: زر المشاركة ⬆ ثم «إضافة إلى الشاشة الرئيسية»');
   else toast('من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»'); }
+
+
+// ================= English layer =================
+// العربية هي الأصل ولا تتأثر. في وضع English تُترجم واجهة الاستخدام فقط؛
+// نص القرآن والأذكار يبقى بالعربية كما هو، وتظهر تحته ترجمة المعنى.
+function EN(){ return !!(window.S && S.lang==='en'); }
+function loc(){ return EN()?'en-GB':'ar'; }
+function setLang(l){ S.lang=l; save(); location.reload(); }
+const I18N_RX = [
+ [/الذكر القادم الساعة (.+)/,'Next dhikr at $1'],
+ [/وصلنا: سورة (.+?) — آية (\d+)/,'Reached: Surah $1 — verse $2'],
+ [/العدّاد: آية (\d+) من (\d+)/,'Counter: verse $1 of $2'],
+ [/ورد اليوم (\d+) آية · الختم (.+)/,"Today's portion: $1 verses · finish by $2"],
+ [/📖 ورد اليوم (\d+) آية — سورة (.+)/,"📖 Today's portion: $1 verses — Surah $2"],
+ [/باقي اليوم (\d+) آية/,'$1 verses left today'],
+ [/أُنجز (\d+)% · (.+)/,'$1% done · $2'],
+ [/سورة (.+?) · اضغط «ورد اليوم» لقراءة الباقي/,"Surah $1 · tap “Today's portion” to read on"],
+ [/الحمد لله الذي بنعمته تتم الصالحات · عدد الختمات: (\d+)/,'All praise is for Allah, by whose grace good deeds are completed · Khatmas: $1'],
+ [/باقي (\d+) من (\d+) آية/,'$1 of $2 verses left'],
+ [/✓ قرأت الورد الإضافي \((\d+) آية\)/,'✓ I read the extra portion ($1 verses)'],
+ [/✓ قرأت ورد اليوم \((\d+) آية\)/,"✓ I read today's portion ($1 verses)"],
+ [/📍 حُفظ موضعك: (.+)/,'📍 Position saved: $1'],
+ [/تم — ورد اليوم (\d+) آية/,"Done — today's portion: $1 verses"],
+ [/سيرجع موضعك للخلف إلى سورة (.+) آية (\d+)\. متأكد؟/,'Your position will move back to Surah $1, verse $2. Are you sure?'],
+ [/سنكمل من سورة (.+) آية (\d+)/,'We will continue from Surah $1, verse $2'],
+ [/سيُستعاد التقدّم إلى: (.+) \(آية (\d+) من (\d+)\)\. متابعة؟/,'Progress will be restored to: $1 (verse $2 of $3). Continue?'],
+ [/(.+)، لا تنسَ وردك من الأذكار/,"$1, don't forget your adhkar"],
+ [/^من سورة /,'From Surah '],
+ [/(\d+) آية/,'$1 verses'],
+];
+const I18N_PH = [
+ ['سيُصفَّر العدّاد ويرجع لبداية المصحف. للتأكيد اكتب كلمة: تصفير','The counter will go back to the start of the mushaf. To confirm, type: reset'],
+ ['📍 تقدّمك يُحفظ آية بآية — لو قرأت جزءاً اضغط «قرأت لهنا» ونكمل من بعده','📍 Progress is saved verse by verse — if you read part, tap “Read up to here” and continue later'],
+ ['مدة الختمة — الورد اليومي يُحسب تلقائياً حتى نختم في الموعد','Khatma duration — the daily portion is calculated automatically so we finish on time'],
+ ['من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»','From the browser menu ⋮ choose “Install app” or “Add to Home screen”'],
+ ['من Safari: زر المشاركة ⬆ ثم «إضافة إلى الشاشة الرئيسية»','In Safari: tap Share ⬆ then “Add to Home Screen”'],
+ ['يُعرض نص الآيات بعد تحميل المصحف (يحتاج إنترنت مرة واحدة)','Verses appear after the mushaf downloads (needs internet once)'],
+ ['لتحميل المصحف وحفظه على جهازك، وبعدها يعمل بدون إنترنت.','To download the mushaf to your device; after that it works offline.'],
+ ['كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن','Two phrases light on the tongue, heavy on the Scale, beloved to the Most Merciful.'],
+ ['الآيات أعلاه ورد إضافي لمن أراد أن يزيد','The verses above are an extra portion for those who want more'],
+ ['✓ أتممت ورد اليوم — بارك الله فيك',"✓ Today's portion complete — may Allah bless you"],
+ ['🌅 أتممت أذكار الصباح — تقبّل الله','🌅 Morning adhkar complete — may Allah accept'],
+ ['🌙 أتممت أذكار المساء — تقبّل الله','🌙 Evening adhkar complete — may Allah accept'],
+ ['الشاشة ستبقى مضاءة ما دام التطبيق مفتوحاً','The screen will stay on while the app is open'],
+ ['تم نسخ رمز الحفظ ✓ احفظه في مكان آمن','Save code copied ✓ keep it somewhere safe'],
+ ['سيُحمَّل المصحف عند الاتصال بالإنترنت…','The mushaf will download when you are online…'],
+ ['ليصلك تذكير الأذكار والذكر كل ساعة','To get adhkar and hourly dhikr reminders'],
+ ['ليفتح كتطبيق على شاشتك الرئيسية','Opens like an app from your home screen'],
+ ['اختر نوع ذكر واحد على الأقل من الإعدادات','Choose at least one dhikr type in settings'],
+ ['الملف كبير — اختر ملفاً أصغر من 8 ميجا','File too large — choose one under 8 MB'],
+ ['لا يصدر أي صوت خلال هذه الساعات','No sound during these hours'],
+ ['تفعيل التلاوة الصوتية (العفاسي)','Enable audio recitation (Alafasy)'],
+ ['✓ محمَّل ومتحقَّق من عدد الآيات','✓ Downloaded, verse counts verified'],
+ ['⚠ يحتاج اتصال بالإنترنت للتحميل','⚠ Needs internet to download'],
+ ['تم تفعيل التنبيهات — بارك الله فيك','Notifications enabled — may Allah bless you'],
+ ['التفسير الميسر — مجمع الملك فهد','Tafsir al-Muyassar (Arabic) — King Fahd Complex'],
+ ['اسمح للتطبيق باستخدام المايكروفون','Allow microphone access'],
+ ['نحتاج اتصال بالإنترنت مرة واحدة','Internet needed once'],
+ ['مرفوضة — من إعدادات المتصفح','Blocked — check browser settings'],
+ ['ذِكرٌ في كل ساعة… وآياتٌ كل يوم','Dhikr every hour… verses every day'],
+ ['التفسير يحتاج اتصال بالإنترنت','Tafsir needs internet'],
+ ['التلاوة تحتاج اتصال بالإنترنت','Recitation needs internet'],
+ ['جهازك لا يدعم التنبيهات','Your device does not support notifications'],
+ ['جهازك لا يدعم هذه الميزة',"Your device doesn't support this feature"],
+ ['🌅 حان وقت أذكار الصباح','🌅 Time for the morning adhkar'],
+ ['🌙 حان وقت أذكار المساء','🌙 Time for the evening adhkar'],
+ ['لا تنسَ وردك من الأذكار',"Don't forget your adhkar"],
+ ['تفعيل التلاوة الصوتية','Enable audio recitation'],
+ ['⚠ راجع المصحف الورقي','⚠ Check a printed mushaf'],
+ ['✓ مطابق لمصدرين','✓ Verified with 2 sources'],
+ ['خواتيم سورة البقرة','Last two verses of Al-Baqarah'],
+ ['زادك الله — تقبّل الله منك','May Allah increase you, and accept from you'],
+ ['المس البطاقة لعدّ الذكر','Tap a card to count'],
+ ['🔆 إبقاء الشاشة مضاءة','🔆 Keep screen on'],
+ ['🔆 الشاشة مضاءة ✓','🔆 Screen stays on ✓'],
+ ['📋 نسخ رمز الحفظ','📋 Copy save code'],
+ ['💬 أرسله لنفسي واتساب','💬 Send to myself on WhatsApp'],
+ ['⤵️ استرجاع برمز','⤵️ Restore from code'],
+ ['تصفير الختمة والإحصائيات','Reset khatma & stats'],
+ ['🛡️ سلامة النص القرآني','🛡️ Quran text integrity'],
+ ['📖 الورد والختمة','📖 Daily portion & khatma'],
+ ['المصحف بدون إنترنت','Offline mushaf'],
+ ['جارٍ تحميل المصحف…','Downloading the mushaf…'],
+ ['✓ محمَّل ومتحقَّق','✓ Downloaded & verified'],
+ ['تم تحميل المصحف ✓','Mushaf downloaded ✓'],
+ ['تم تفعيل التنبيهات ✓','Notifications enabled ✓'],
+ ['تم استرجاع عدّادك ✓','Your counter is restored ✓'],
+ ['تم استرجاع تقدّمك ✓','Your progress is restored ✓'],
+ ['الصق رمز الحفظ هنا:','Paste your save code here:'],
+ ['انسخ رمز الحفظ:','Copy your save code:'],
+ ['الرمز غير صحيح','Invalid code'],
+ ['تم حفظ صوتك ✓','Your voice is saved ✓'],
+ ['تم حفظ الصوت ✓','Audio saved ✓'],
+ ['رجع للصوت الآلي','Back to the automatic voice'],
+ ['⏹ إيقاف التسجيل','⏹ Stop recording'],
+ ['🎙 سجّل بصوتك','🎙 Record your voice'],
+ ['📁 ملف صوتي','📁 Audio file'],
+ ['🎵 صوت مخصص','🎵 Custom voice'],
+ ['صوت آلي','Automatic voice'],
+ ['▶ تجربة','▶ Test'],
+ ['لم يتم التصفير','Not reset'],
+ ['تم التصفير','Reset done'],
+ ['تقبّل الله منك ✓','May Allah accept from you ✓'],
+ ['— أتممت ورد اليوم ✓',"— today's portion done ✓"],
+ ['🔔 فعّل التنبيهات','🔔 Enable notifications'],
+ ['📲 ثبّت التطبيق','📲 Install the app'],
+ ['📲 ثبّت','📲 Install'],
+ ['تثبيت التطبيق','Install app'],
+ ['تنبيهات الجوال','Phone notifications'],
+ ['الاسم في التحية','Name in greeting'],
+ ['⏰ مواعيد الأذكار','⏰ Adhkar times'],
+ ['😴 ساعات النوم','😴 Sleep hours'],
+ ['أصحو الساعة','Wake up at'],
+ ['أنام من','Sleep from'],
+ ['طريقة الذكر','Dhikr mode'],
+ ['يُنطق الذكر بالصوت','Spoken aloud'],
+ ['يظهر مكتوباً فقط','Shown in writing only'],
+ ['مستوى الصوت','Volume'],
+ ['عدد الآيات يومياً','Verses per day'],
+ ['عدد آيات أختاره','Choose verses per day'],
+ ['🔒 عدّادك محفوظ','🔒 Your counter is safe'],
+ ['رقم المستخدم','User number'],
+ ['موضعك الحالي','Current position'],
+ ['👤 عام','👤 General'],
+ ['أبدأ من','Start from'],
+ ['تحميل الآن','Download now'],
+ ['تعذر الاتصال','Could not connect'],
+ ['حاول الآن','Try now'],
+ ['نبدأ ختمة جديدة','Start a new khatma'],
+ ['ختمنا سوا!','We completed the khatma together!'],
+ ['🎉 تمت الختمة','🎉 Khatma complete'],
+ ['تمت الختمة','Khatma complete'],
+ ['✓ قرأت ورد اليوم',"✓ Today's portion done"],
+ ['✓ تمت اليوم','✓ Done today'],
+ ['ورد إضافي','Extra portion'],
+ ['📘 التفسير','📘 Tafsir (Arabic)'],
+ ['📍 قرأت لهنا','📍 Read up to here'],
+ ['▶ استماع','▶ Listen'],
+ ['⏸ إيقاف','⏸ Stop'],
+ ['ختمتنا سوا','Our khatma together'],
+ ['من الختمة','of the khatma'],
+ ['📖 ورد اليوم',"📖 Today's portion"],
+ ['أيام الورد','Reading days'],
+ ['أيام متتالية','Day streak'],
+ ['ذكر اليوم','Dhikr today'],
+ ['أذكار الصباح','Morning adhkar'],
+ ['أذكار المساء','Evening adhkar'],
+ ['🕊️ ذكر كل ساعة','🕊️ Hourly dhikr'],
+ ['🕊️ اذكر الآن','🕊️ Dhikr now'],
+ ['🌅 الصباح','🌅 Morning'],
+ ['🌙 المساء','🌙 Evening'],
+ ['↺ إعادة','↺ Reset'],
+ ['ذكرتُ الله ✓','I remembered Allah ✓'],
+ ['الباقيات الصالحات','The enduring good words'],
+ ['الصلاة على النبي ﷺ','Blessings on the Prophet ﷺ'],
+ ['كنزٌ من كنوز الجنة','A treasure from the treasures of Paradise.'],
+ ['سيد الاستغفار','Sayyid al-Istighfar (the best plea for forgiveness)'],
+ ['آية الكرسي','Ayat al-Kursi'],
+ ['سورة الإخلاص','Surah Al-Ikhlas'],
+ ['سورة الفلق','Surah Al-Falaq'],
+ ['سورة الناس','Surah An-Nas'],
+ ['تسبيح','Tasbih'],['تهليل','Tahlil'],['استغفار','Istighfar'],['حوقلة','Hawqala'],
+ ['شهر واحد','1 month'],['شهرين','2 months'],['3 شهور','3 months'],[' (الأساسي)',' (default)'],
+ ['ورد اليوم: ',"Today's portion: "],[' · الختم المتوقع: ',' · expected finish: '],
+ ['ورد اليوم',"Today's portion"],
+ ['الرئيسية','Home'],['الأذكار','Adhkar'],['الورد','Portion'],['الإعدادات','Settings'],
+ ['صباح الخير','Good morning'],['مساء الخير','Good evening'],
+ ['✓ مفعّلة','✓ Enabled'],['تفعيل','Enable'],['تثبيت','Install'],['تصفير','Reset'],['حفظ','Save'],['متوقف','Off'],
+ ['نختم سوا · تصميم ','Nakhtim Sawa · Design '],['تصميم ','Design '],
+ [' ← ',' → '], [' · آية ',' · verse '],['سورة ','Surah '],[' من ',' of '],['آية','verse'],['اللغة · Language','Language'],
+];
+function L(t){ if(!t||!/[\u0600-\u06FF]/.test(t)) return t;
+  t=String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٪/g,'%');
+  for(const [rx,en] of I18N_RX) t=t.replace(rx,en);
+  for(const [a,e] of I18N_PH) if(t.includes(a)) t=t.split(a).join(e);
+  return t; }
+const NO_TR='.q,.t,.aya,.basm,.pre,.dua,.tafsir,#popT,.ayn,.entr,.verse-peek,#splash .name';
+function trNode(n){ const p=n.parentElement; if(!p) return; if(p.closest('script,style')) return;
+  if(!p.closest('.mut,.src,.pill,.ttl,.cnt') && p.closest(NO_TR)) return;
+  if(p.id==='peek') return;
+  const v=n.nodeValue; if(!/[\u0600-\u06FF٠-٩]/.test(v)) return; const t=L(v); if(t!==v) n.nodeValue=t; }
+function trAll(root){ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) trNode(n); }
+if(EN()){
+  document.documentElement.lang='en'; document.documentElement.dir='ltr';
+  SURAH=SURAH_EN;
+  document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=el.dataset.en);
+  const _c=window.confirm.bind(window), _p=window.prompt.bind(window);
+  window.confirm=m=>_c(L(m)); window.prompt=(m,d)=>_p(L(m),d);
+  trAll(document.body);
+  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') trNode(m.target); else m.addedNodes.forEach(x=>{ if(x.nodeType===3) trNode(x); else if(x.nodeType===1) trAll(x); }); } })
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+}
 
 // ---------- البدء ----------
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tick(); renderHome(); if(S.wake&&!wakeLock&&navigator.wakeLock) navigator.wakeLock.request('screen').then(w=>{wakeLock=w;renderHome();}).catch(()=>{}); } });

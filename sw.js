@@ -1,4 +1,4 @@
-const CACHE = 'nakhtim-v2';
+const CACHE = 'nakhtim-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
